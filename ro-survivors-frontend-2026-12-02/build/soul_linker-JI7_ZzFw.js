@@ -5549,7 +5549,7 @@ c +=
 	alpha:{value:1},
 	grow:{value:0},
 	time:{value:0},
-	runeTex:{value: Xa("tex_signum_rune")}
+	runeTex:{value: Xa("tex_magic_target")}
 	},
 	transparent:!0,depthWrite:!1,blending:qa,side:ua}),
   	this.mesh=Vf(e,hc(e,a,o,s),this.mat,6),this.h=e.world3d.heightAt(a,o),this.ps=new Wa(e,160),e.addFx(this.ps);
