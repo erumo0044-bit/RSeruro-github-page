@@ -5524,7 +5524,11 @@ async function pecoShieldBase$(t,e,a){if(!a||!t.endsWith("_peco"))return;const o
     float edge = exp(-pow((r - grow) * 30.0, 2.0)) * step(grow, 1.02) * 0.8;
     float hot = clamp(rim + crossLine + spine + core + edge, 0.0, 1.0);
     vec3 c = mix(vec3(1.0, 0.76, 0.3), vec3(1.0, 0.98, 0.88), hot);
-	/* Rune Start */
+	if(length(vUv - 0.5) < 0.2)
+{
+    c = vec3(1.0,0.0,0.0);
+}
+	/* Rune Start *
 
 vec2 runeUV = vUv;
 
