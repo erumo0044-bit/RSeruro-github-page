@@ -5524,11 +5524,7 @@ async function pecoShieldBase$(t,e,a){if(!a||!t.endsWith("_peco"))return;const o
     float edge = exp(-pow((r - grow) * 30.0, 2.0)) * step(grow, 1.02) * 0.8;
     float hot = clamp(rim + crossLine + spine + core + edge, 0.0, 1.0);
     vec3 c = mix(vec3(1.0, 0.76, 0.3), vec3(1.0, 0.98, 0.88), hot);
-	if(length(vUv - 0.5) < 0.2)
-{
-    c = vec3(1.0,0.0,0.0);
-}
-	/* Rune Start *
+	/* Rune Start */
 
 vec2 runeUV = vUv;
 
@@ -5538,15 +5534,14 @@ vec4 rune =
         runeUV
     );
 
-c +=
-    rune.rgb
-    *
-    rune.a
-    *
-    10.0;
+gl_FragColor =
+vec4(
+    rune.rgb,
+    1.0
+);
 
 /* Rune End */
-    gl_FragColor = vec4(c, ((lines + glow) * show + edge) * alpha);
+    /*gl_FragColor = vec4(c, ((lines + glow) * show + edge) * alpha);*/
   }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n,
   	this.mat=new aa({vertexShader:F1,fragmentShader:kW,
 	uniforms:{
