@@ -5615,11 +5615,14 @@ return b&&f("shieldBack",visibleShield,!1),p.push({role:"body",sheet:t.body,fram
     return smoothstep(0.0, 0.03, f) * (1.0 - smoothstep(1.0 - gap - 0.03, 1.0 - gap, f));
   }
   void main() {
+    vec4 rune =
+        texture2D(
+            runeTex,
+            vUv
+        );
     gl_FragColor =
         vec4(
-            1.0,
-            0.0,
-            1.0,
+            rune.rgb,
             1.0
         );
   }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;const cv = document.createElement("canvas");
