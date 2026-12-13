@@ -5778,7 +5778,7 @@ ctx.beginPath();
 ctx.arc(128,128,70,0,Math.PI*2);
 ctx.stroke();
 
-const scale = 0.58
+const scale = 1
 // 順時針追蹤四臂外輪廓（單一閉合路徑，中心無接縫）
   function tracePerimeter() {
     const w = 5.5;
