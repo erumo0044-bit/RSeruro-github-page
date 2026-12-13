@@ -5839,13 +5839,13 @@ ctx.strokeStyle = HOT;
 
 for(let i=0;i<36;i++){
 
-    const a = i * Math.PI * 2 / 48;
+    const a = i * Math.PI * 2 / 36;
 
     let r0;
     let r1;
     let width;
 
-    const g = i % 12;
+    const g = i % 9;
 
     if(g === 0){
 
@@ -5930,7 +5930,7 @@ for(let i=0;i<36;i++){
     ctx.beginPath();
 
     ctx.moveTo(tx,     ty - 6);
-    ctx*lineTo(tx + 6, ty);
+    ctx.lineTo(tx + 6, ty);
     ctx.lineTo(tx,     ty + 6);
     ctx.lineTo(tx - 6, ty);
 
@@ -5976,10 +5976,10 @@ ctx.lineWidth = 2;
 
 ctx.beginPath();
 
-ctx.moveTo(128,98);
-ctx.lineTo(166,128);
-ctx.lineTo(128,166);
-ctx.lineTo(98,128);
+ctx.moveTo(128,96);
+ctx.lineTo(160,128);
+ctx.lineTo(128,160);
+ctx.lineTo(96,128);
 
 ctx.closePath();
 ctx.stroke();
@@ -6030,9 +6030,9 @@ for(const start of [
     ctx.arc(
         128,
         128,
-        84,
+        88,
         start,
-        start + Math.PI * 0.45
+        start + Math.PI * 0.42
     );
 
     ctx.stroke();
