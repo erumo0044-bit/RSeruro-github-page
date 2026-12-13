@@ -5620,26 +5620,108 @@ return b&&f("shieldBack",visibleShield,!1),p.push({role:"body",sheet:t.body,fram
             runeTex,
             vUv
         );
+
     gl_FragColor =
         vec4(
             rune.rgb,
-            1.0
+            rune.a
         );
   }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;const cv = document.createElement("canvas");
 cv.width=256;
 cv.height=256;
 const ctx=cv.getContext("2d");
-ctx.fillStyle="black";
-ctx.fillRect(0,0,256,256);
-ctx.fillStyle="white";
-/* 直線 */
-ctx.fillRect(118,40,20,180);
-/* 橫線 */
-ctx.fillRect(40,118,180,20);
-const testRune =
+ctx.clearRect(0,0,256,256);
+
+const GOLD = "#ffc24d";
+const HOT  = "#fff7e0";
+
+/* 發光 */
+ctx.shadowColor = HOT;
+ctx.shadowBlur = 14;
+
+/* 外圈 */
+ctx.strokeStyle = GOLD;
+ctx.lineWidth = 4;
+
+ctx.beginPath();
+ctx.arc(128,128,112,0,Math.PI*2);
+ctx.stroke();
+
+/* 第二圈 */
+ctx.beginPath();
+ctx.arc(128,128,92,0,Math.PI*2);
+ctx.stroke();
+
+/* 內圈 */
+ctx.lineWidth = 2;
+
+ctx.beginPath();
+ctx.arc(128,128,70,0,Math.PI*2);
+ctx.stroke();
+
+/* 十字 */
+ctx.lineWidth = 6;
+
+ctx.beginPath();
+ctx.moveTo(128,42);
+ctx.lineTo(128,214);
+ctx.stroke();
+
+ctx.beginPath();
+ctx.moveTo(42,128);
+ctx.lineTo(214,128);
+ctx.stroke();
+
+/* 斜向聖印 */
+ctx.lineWidth = 3;
+
+ctx.beginPath();
+ctx.moveTo(74,74);
+ctx.lineTo(182,182);
+ctx.stroke();
+
+ctx.beginPath();
+ctx.moveTo(182,74);
+ctx.lineTo(74,182);
+ctx.stroke();
+
+/* 中心光點 */
+ctx.fillStyle = HOT;
+
+ctx.beginPath();
+ctx.arc(128,128,10,0,Math.PI*2);
+ctx.fill();
+
+/* 外圈刻度 */
+ctx.strokeStyle = HOT;
+
+for(let i=0;i<48;i++){
+
+    const a=i*Math.PI*2/48;
+
+    const r0=98;
+    const r1=(i%4===0)?112:106;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        128+Math.cos(a)*r0,
+        128+Math.sin(a)*r0
+    );
+
+    ctx.lineTo(
+        128+Math.cos(a)*r1,
+        128+Math.sin(a)*r1
+    );
+
+    ctx.stroke();
+}const testRune =
     dr(
         new ac(cv)
     );
+	testRune.needsUpdate = true;
+	testRune.flipY = false;
+	testRune.generateMipmaps = false;
   this.mat=new aa({vertexShader:F1,fragmentShader:kW,
 	uniforms:{
 	alpha:{value:1},
