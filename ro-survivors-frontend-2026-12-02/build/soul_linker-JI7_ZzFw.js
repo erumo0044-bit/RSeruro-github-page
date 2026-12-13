@@ -5739,8 +5739,8 @@ class mJ{constructor(e,a,o,s,n=!1){_(this,"view",new fe);_(this,"sprite");_(this
 
     gl_FragColor =
         vec4(
-            rune.rgb * pulse,
-            rune.a
+            rune.rgb * pulse * alpha,
+            rune.a * alpha
         );
 }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;
 const cv = document.createElement("canvas");
@@ -5795,12 +5795,11 @@ ctx.fillStyle = HOT;
 ctx.beginPath();
 ctx.arc(128,128,8,0,Math.PI*2);
 ctx.fill();
-ctx.fillStyle = grad;
-ctx.fillStyle = GOLD;
 
 // 順時針追蹤四臂外輪廓（單一閉合路徑，中心無接縫）
   function tracePerimeter() {
     const w = 5.5;
+	const scale = 0.58
     ctx.beginPath();
 
     for (let i = 0; i < 4; i++) {
@@ -5852,7 +5851,6 @@ ctx.fillStyle = GOLD;
       lineTo(w, -30);
       lineTo(w, -w);
     }
-
     ctx.closePath();
   }
 
