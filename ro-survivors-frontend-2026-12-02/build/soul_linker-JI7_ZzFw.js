@@ -5797,7 +5797,97 @@ ctx.beginPath();
 ctx.arc(128,128,8,0,Math.PI*2);
 ctx.fill();
 
+      // Helper to draw one arm (pointing UP from center)
+      function drawArm() {
+        // Vertical stem rails from center (y=128) up to y=56
+        ctx.beginPath();
+        ctx.moveTo(128 - 2.5, 128 - 8);
+        ctx.lineTo(128 - 2.5, 128 - 64);
+        ctx.moveTo(128 + 2.5, 128 - 8);
+        ctx.lineTo(128 + 2.5, 128 - 64);
+        ctx.stroke();
 
+        // Center-line dashes & small oval/diamond links along the shaft
+        for (let offset = 14; offset <= 58; offset += 8) {
+          // Small link loop
+          ctx.beginPath();
+          ctx.ellipse(128, 128 - offset, 2.2, 3.2, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Tiny side notches
+          ctx.beginPath();
+          ctx.moveTo(128 - 4.5, 128 - offset);
+          ctx.lineTo(128 - 2.5, 128 - offset);
+          ctx.moveTo(128 + 2.5, 128 - offset);
+          ctx.lineTo(128 + 4.5, 128 - offset);
+          ctx.stroke();
+        }
+
+        // Ornate teardrop tip at the end of the arm
+        drawTeardropTip(64);
+      }
+
+      // 3. Draw 4 cardinal arms (Top, Right, Bottom, Left)
+      for (let i = 0; i < 4; i++) {
+        ctx.save();
+        ctx.translate(128, 128);
+        ctx.rotate((i * Math.PI) / 2);
+        ctx.translate(-128, -128);
+        drawArm();
+        ctx.restore();
+      }
+
+      // 4. Central diamond & cross medallion
+      // Outer rotated square (diamond)
+      ctx.beginPath();
+      ctx.moveTo(128, 128 - 14);
+      ctx.lineTo(128 + 14, 128);
+      ctx.lineTo(128, 128 + 14);
+      ctx.lineTo(128 - 14, 128);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Inner rotated square
+      ctx.beginPath();
+      ctx.moveTo(128, 128 - 10);
+      ctx.lineTo(128 + 10, 128);
+      ctx.lineTo(128, 128 + 10);
+      ctx.lineTo(128 - 10, 128);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Central cross bars
+      ctx.fillRect(128 - 1, 128 - 7, 2, 5);
+      ctx.fillRect(128 - 1, 128 + 2, 2, 5);
+      ctx.fillRect(128 - 7, 128 - 1, 5, 2);
+      ctx.fillRect(128 + 2, 128 - 1, 5, 2);
+
+      // Tiny corner dots inside diamond
+      const corners = [
+        [-5, -5],
+        [5, -5],
+        [5, 5],
+        [-5, 5],
+      ];
+      for (const [dx, dy] of corners) {
+        ctx.fillRect(128 + dx - 1, 128 + dy - 1, 2, 2);
+      }
+
+      // 5. Four diagonal leaf/petal spikes at 45°, 135°, 225°, 315°
+      for (let i = 0; i < 4; i++) {
+        const angle = Math.PI / 4 + (i * Math.PI) / 2;
+        ctx.save();
+        ctx.translate(128, 128);
+        ctx.rotate(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.quadraticCurveTo(4.5, -20, 0, -27);
+        ctx.quadraticCurveTo(-4.5, -20, 0, -14);
+        ctx.fill();
+
+        ctx.restore();
+		}
 
 /* 四方向菱形標記 */
 
@@ -5835,9 +5925,8 @@ ctx.fill();
 
     ctx.closePath();
     ctx.stroke();
-
     }
-}
+
 
 /* 中心神聖菱形 */
 
