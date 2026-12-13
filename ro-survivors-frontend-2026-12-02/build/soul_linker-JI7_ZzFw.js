@@ -5778,28 +5778,10 @@ ctx.beginPath();
 ctx.arc(128,128,70,0,Math.PI*2);
 ctx.stroke();
 
-
-/* 中心光點 */
-const grad =
-    ctx.createRadialGradient(
-        128,128,0,
-        128,128,10
-    );
-
-grad.addColorStop(0,"#fffef2");
-grad.addColorStop(0.35,"#fff7e0");
-grad.addColorStop(1,"rgba(255,247,224,0)");
-
-ctx.fillStyle = grad;
-ctx.fillStyle = HOT;
-ctx.beginPath();
-ctx.arc(128,128,8,0,Math.PI*2);
-ctx.fill();
-
+const scale = 0.58
 // 順時針追蹤四臂外輪廓（單一閉合路徑，中心無接縫）
   function tracePerimeter() {
     const w = 5.5;
-	const scale = 0.58
     ctx.beginPath();
 
     for (let i = 0; i < 4; i++) {
@@ -5921,6 +5903,22 @@ ctx.beginPath();
 ctx.moveTo(120,128);
 ctx.lineTo(136,128);
 ctx.stroke();
+
+/* 中心光點 */
+const grad =
+    ctx.createRadialGradient(
+        128,128,0,
+        128,128,10
+    );
+
+grad.addColorStop(0,"#fffef2");
+grad.addColorStop(0.35,"#fff7e0");
+grad.addColorStop(1,"rgba(255,247,224,0)");
+
+ctx.fillStyle = grad;
+ctx.beginPath();
+ctx.arc(128,128,8,0,Math.PI*2);
+ctx.fill();
 
 
 	const testRune =
