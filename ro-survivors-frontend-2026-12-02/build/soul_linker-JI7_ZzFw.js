@@ -5524,21 +5524,44 @@ async function pecoShieldBase$(t,e,a){if(!a||!t.endsWith("_peco"))return;const o
     float edge = exp(-pow((r - grow) * 30.0, 2.0)) * step(grow, 1.02) * 0.8;
     float hot = clamp(rim + crossLine + spine + core + edge, 0.0, 1.0);
     vec3 c = mix(vec3(1.0, 0.76, 0.3), vec3(1.0, 0.98, 0.88), hot);
-	/* Rune Start */
-	vec2 runeUV = vUv;
-	vec4 rune =
-    texture2D(runeTex, runeUV);
-	gl_FragColor = vec4(rune.rgb, 1.0);
-
+/* Rune Start */
+    gl_FragColor =
+        vec4(
+            vUv.x,
+            vUv.y,
+            0.0,
+            1.0
+        );
 /* Rune End */
     /*gl_FragColor = vec4(c, ((lines + glow) * show + edge) * alpha);*/
-  }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n,
-  	this.mat=new aa({vertexShader:F1,fragmentShader:kW,
+  }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;const cv = document.createElement("canvas");
+cv.width=256;
+cv.height=256;
+
+const ctx=cv.getContext("2d");
+
+ctx.fillStyle="black";
+ctx.fillRect(0,0,256,256);
+
+ctx.fillStyle="white";
+
+/* 直線 */
+ctx.fillRect(118,40,20,180);
+
+/* 橫線 */
+ctx.fillRect(40,118,180,20);
+
+const testRune =
+    dr(
+        new ac(cv)
+    );
+  	
+  this.mat=new aa({vertexShader:F1,fragmentShader:kW,
 	uniforms:{
 	alpha:{value:1},
 	grow:{value:0},
 	time:{value:0},
-	runeTex:{value: Xa("tex_signum_rune")}
+	runeTex:{value: testRune}
 	},
 	transparent:!0,depthWrite:!1,blending:qa,side:ua}),
   	this.mesh=Vf(e,hc(e,a,o,s),this.mat,6),this.h=e.world3d.heightAt(a,o),this.ps=new Wa(e,160),e.addFx(this.ps);
