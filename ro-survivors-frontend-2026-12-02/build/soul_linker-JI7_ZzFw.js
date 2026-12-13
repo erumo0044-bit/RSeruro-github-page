@@ -5717,6 +5717,7 @@ class mJ{constructor(e,a,o,s,n=!1){_(this,"view",new fe);_(this,"sprite");_(this
   }
   void main() {
 	vec2 uv = vUv - 0.5;
+	uv /= max(grow, 0.001);
 	float rot = time * 0.15;
 	float cs = cos(rot);
 	float sn = sin(rot);
@@ -5725,6 +5726,7 @@ class mJ{constructor(e,a,o,s,n=!1){_(this,"view",new fe);_(this,"sprite");_(this
     uv.x * sn + uv.y * cs
 );
 	uv += 0.5;
+	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;
 	vec4 rune =
     texture2D(
         runeTex,
@@ -5740,7 +5742,8 @@ class mJ{constructor(e,a,o,s,n=!1){_(this,"view",new fe);_(this,"sprite");_(this
             rune.rgb * pulse,
             rune.a
         );
-}`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;const cv = document.createElement("canvas");
+}`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;
+const cv = document.createElement("canvas");
 cv.width=256;
 cv.height=256;
 const ctx=cv.getContext("2d");
@@ -5795,142 +5798,88 @@ ctx.fill();
 ctx.fillStyle = grad;
 ctx.fillStyle = GOLD;
 
-      // Helper to draw a pointed petal / teardrop shape along local +Y (or rotated)
-      function drawTeardropTip(distFromCenter) {
-        ctx.save();
-        ctx.translate(128, 128 - distFromCenter);
+// 順時針追蹤四臂外輪廓（單一閉合路徑，中心無接縫）
+  function tracePerimeter() {
+    const w = 5.5;
+    ctx.beginPath();
 
-        // Outer teardrop outline
-        ctx.beginPath();
-        ctx.moveTo(0, -24);
-        ctx.bezierCurveTo(11, -14, 11, 4, 0, 12);
-        ctx.bezierCurveTo(-11, 4, -11, -14, 0, -24);
-        ctx.stroke();
+    for (let i = 0; i < 4; i++) {
+      const ang = (i * Math.PI) / 2;
+      const cs = Math.cos(ang);
+      const sn = Math.sin(ang);
+      const tx = (x, y) => 128 + (x * cs - y * sn) * scale;
+      const ty = (x, y) => 128 + (x * sn + y * cs) * scale;
+      const moveTo = (x, y) => ctx.moveTo(tx(x, y), ty(x, y));
+      const lineTo = (x, y) => ctx.lineTo(tx(x, y), ty(x, y));
+      const bezier = (x1, y1, x2, y2, x3, y3) =>
+        ctx.bezierCurveTo(tx(x1, y1), ty(x1, y1), tx(x2, y2), ty(x2, y2), tx(x3, y3), ty(x3, y3));
+      const quad = (x1, y1, x2, y2) =>
+        ctx.quadraticCurveTo(tx(x1, y1), ty(x1, y1), tx(x2, y2), ty(x2, y2));
 
-        // Inner concentric contour
-        ctx.beginPath();
-        ctx.moveTo(0, -19);
-        ctx.bezierCurveTo(7.5, -12, 7.5, 1, 0, 8);
-        ctx.bezierCurveTo(-7.5, 1, -7.5, -12, 0, -19);
-        ctx.stroke();
+      if (i === 0) moveTo(-w, -w);
 
-        // Inner eye / diamond core
-        ctx.beginPath();
-        ctx.moveTo(0, -13);
-        ctx.quadraticCurveTo(5, -6, 0, 1);
-        ctx.quadraticCurveTo(-5, -6, 0, -13);
-        ctx.stroke();
+      // 左側主幹 + 倒鉤缺口
+      lineTo(-w, -30);
+      lineTo(-10, -33);
+      lineTo(-8, -37);
+      lineTo(-10.5, -39);
+      quad(-11, -56, -6, -70);
 
-        // Center diamond fill
-        ctx.beginPath();
-        ctx.moveTo(0, -9);
-        ctx.lineTo(2.5, -6);
-        ctx.lineTo(0, -3);
-        ctx.lineTo(-2.5, -6);
-        ctx.closePath();
-        ctx.fill();
+      // 左側捲葉（鳶尾花弧捲）
+      bezier(-14, -68, -24, -65, -28, -72);
+      bezier(-32, -78, -28, -86, -21, -86);
+      bezier(-16, -86, -15, -80, -19, -78);
+      quad(-14, -75, -6, -78);
 
-        // Small decorative ticks inside the lower lobe
-        ctx.beginPath();
-        ctx.moveTo(-4, 2);
-        ctx.lineTo(0, 5.5);
-        ctx.lineTo(4, 2);
-        ctx.stroke();
+      // 左側矛尖
+      lineTo(-13, -90);
+      quad(-6, -102, 0, -116);
 
-        ctx.restore();
-      }
+      // 右側矛尖（鏡像）
+      quad(6, -102, 13, -90);
+      lineTo(6, -78);
 
-      // Helper to draw one arm (pointing UP from center)
-      function drawArm() {
-        // Vertical stem rails from center (y=128) up to y=56
-        ctx.beginPath();
-        ctx.moveTo(128 - 2.5, 128 - 8);
-        ctx.lineTo(128 - 2.5, 128 - 64);
-        ctx.moveTo(128 + 2.5, 128 - 8);
-        ctx.lineTo(128 + 2.5, 128 - 64);
-        ctx.stroke();
+      // 右側捲葉
+      quad(14, -75, 19, -78);
+      bezier(15, -80, 16, -86, 21, -86);
+      bezier(28, -86, 32, -78, 28, -72);
+      bezier(24, -65, 14, -68, 6, -70);
 
-        // Center-line dashes & small oval/diamond links along the shaft
-        for (let offset = 14; offset <= 58; offset += 8) {
-          // Small link loop
-          ctx.beginPath();
-          ctx.ellipse(128, 128 - offset, 2.2, 3.2, 0, 0, Math.PI * 2);
-          ctx.stroke();
+      // 右側主幹 + 倒鉤缺口
+      quad(11, -56, 10.5, -39);
+      lineTo(8, -37);
+      lineTo(10, -33);
+      lineTo(w, -30);
+      lineTo(w, -w);
+    }
 
-          // Tiny side notches
-          ctx.beginPath();
-          ctx.moveTo(128 - 4.5, 128 - offset);
-          ctx.lineTo(128 - 2.5, 128 - offset);
-          ctx.moveTo(128 + 2.5, 128 - offset);
-          ctx.lineTo(128 + 4.5, 128 - offset);
-          ctx.stroke();
-        }
+    ctx.closePath();
+  }
 
-        // Ornate teardrop tip at the end of the arm
-        drawTeardropTip(64);
-      }
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
 
-      // 3. Draw 4 cardinal arms (Top, Right, Bottom, Left)
-      for (let i = 0; i < 4; i++) {
-        ctx.save();
-        ctx.translate(128, 128);
-        ctx.rotate((i * Math.PI) / 2);
-        ctx.translate(-128, -128);
-        drawArm();
-        ctx.restore();
-      }
+  tracePerimeter();
 
-      // 4. Central diamond & cross medallion
-      // Outer rotated square (diamond)
-      ctx.beginPath();
-      ctx.moveTo(128, 128 - 14);
-      ctx.lineTo(128 + 14, 128);
-      ctx.lineTo(128, 128 + 14);
-      ctx.lineTo(128 - 14, 128);
-      ctx.closePath();
-      ctx.stroke();
+  // 1. 金色發光本體
+  ctx.shadowColor = HOT;
+  ctx.shadowBlur = 6;
+  ctx.fillStyle = GOLD;
+  ctx.fill();
 
-      // Inner rotated square
-      ctx.beginPath();
-      ctx.moveTo(128, 128 - 10);
-      ctx.lineTo(128 + 10, 128);
-      ctx.lineTo(128, 128 + 10);
-      ctx.lineTo(128 - 10, 128);
-      ctx.closePath();
-      ctx.stroke();
+  // 2. 外層金邊 + 內層亮白輪廓線
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 4 * scale;
+  ctx.stroke();
 
-      // Central cross bars
-      ctx.fillRect(128 - 1, 128 - 7, 2, 5);
-      ctx.fillRect(128 - 1, 128 + 2, 2, 5);
-      ctx.fillRect(128 - 7, 128 - 1, 5, 2);
-      ctx.fillRect(128 + 2, 128 - 1, 5, 2);
+  ctx.strokeStyle = HOT;
+  ctx.lineWidth = 1.6 * scale;
+  ctx.stroke();
 
-      // Tiny corner dots inside diamond
-      const corners = [
-        [-5, -5],
-        [5, -5],
-        [5, 5],
-        [-5, 5],
-      ];
-      for (const [dx, dy] of corners) {
-        ctx.fillRect(128 + dx - 1, 128 + dy - 1, 2, 2);
-      }
+  ctx.restore();
 
-      // 5. Four diagonal leaf/petal spikes at 45°, 135°, 225°, 315°
-      for (let i = 0; i < 4; i++) {
-        const angle = Math.PI / 4 + (i * Math.PI) / 2;
-        ctx.save();
-        ctx.translate(128, 128);
-        ctx.rotate(angle);
-
-        ctx.beginPath();
-        ctx.moveTo(0, -14);
-        ctx.quadraticCurveTo(4.5, -20, 0, -27);
-        ctx.quadraticCurveTo(-4.5, -20, 0, -14);
-        ctx.fill();
-
-        ctx.restore();
-	}
 
 /* 中心神聖菱形 */
 
