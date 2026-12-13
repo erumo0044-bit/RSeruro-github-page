@@ -5599,8 +5599,8 @@ return b&&f("shieldBack",visibleShield,!1),p.push({role:"body",sheet:t.body,fram
     float edge = 1.0 - smoothstep(0.96, 1.0, r);
     vec3 c = mix(col2, col, clamp(ring, 0.0, 1.0));
     gl_FragColor = vec4(c, (ring * 1.3 + fill) * edge * alpha);
-  }`;class EW{constructor(e,a,o,s,n,r,i){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"t",0);this.g=e,this.ms=i,this.mat=new aa({vertexShader:F1,fragmentShader:AW,uniforms:{prog:{value:0},alpha:{value:1},col:{value:new Aa(n)},col2:{value:new Aa(r)}},transparent:!0,depthWrite:!1,blending:qa,side:ua}),this.mesh=Vf(e,hc(e,a,o,s),this.mat,6)}update(e){this.t+=e;const a=Math.min(1,this.t/this.ms);return this.mat.uniforms.prog.value=1-(1-a)*(1-a),this.mat.uniforms.alpha.value=a<.7?1:1-(a-.7)/.3,a<1?!1:(Ou(this.g,this.mesh),!0)}}function on(t,e,a,o,s=16773816,n=16765802,r=420){return new EW(t,e,a,o,s,n,r)}function bM(t,e,a,o){t.addFx(on(t,e,a,o,15925232,10354608,460)),t.addFx(Ns(t,e,a,{r:26,h:170,color:11075516,ms:520,sparks:0}));const s=t.world3d.heightAt(e,a),n=new Wa(t,80);for(let r=0;r<60;r++){const i=Math.random()*Math.PI*2,l=Math.random()*45;n.emit({x:e+Math.cos(i)*l,y:s+6,z:a+Math.sin(i)*l,vx:Math.cos(i)*20,vy:90+Math.random()*120,vz:Math.sin(i)*20,life:700+Math.random()*300,s0:7,s1:2,c0:[.9,1,.92],c1:[.6,1,.7],a0:.9,twinkle:.025})}n.stop(),t.addFx(n)}function PW(t,e,a,o){t.addFx(Ns(t,e,a,{r:34,h:300,color:16764762,ms:560,sparks:30})),t.addFx(on(t,e,a,o,16774856,16758842,520))}const kW=`
-  
+  }`;class EW{constructor(e,a,o,s,n,r,i){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"t",0);this.g=e,this.ms=i,this.mat=new aa({vertexShader:F1,fragmentShader:AW,uniforms:{prog:{value:0},alpha:{value:1},col:{value:new Aa(n)},col2:{value:new Aa(r)}},transparent:!0,depthWrite:!1,blending:qa,side:ua}),this.mesh=Vf(e,hc(e,a,o,s),this.mat,6)}update(e){this.t+=e;const a=Math.min(1,this.t/this.ms);return this.mat.uniforms.prog.value=1-(1-a)*(1-a),this.mat.uniforms.alpha.value=a<.7?1:1-(a-.7)/.3,a<1?!1:(Ou(this.g,this.mesh),!0)}}function on(t,e,a,o,s=16773816,n=16765802,r=420){return new EW(t,e,a,o,s,n,r)}function bM(t,e,a,o){t.addFx(on(t,e,a,o,15925232,10354608,460)),t.addFx(Ns(t,e,a,{r:26,h:170,color:11075516,ms:520,sparks:0}));const s=t.world3d.heightAt(e,a),n=new Wa(t,80);for(let r=0;r<60;r++){const i=Math.random()*Math.PI*2,l=Math.random()*45;n.emit({x:e+Math.cos(i)*l,y:s+6,z:a+Math.sin(i)*l,vx:Math.cos(i)*20,vy:90+Math.random()*120,vz:Math.sin(i)*20,life:700+Math.random()*300,s0:7,s1:2,c0:[.9,1,.92],c1:[.6,1,.7],a0:.9,twinkle:.025})}n.stop(),t.addFx(n)}function PW(t,e,a,o){t.addFx(Ns(t,e,a,{r:34,h:300,color:16764762,ms:560,sparks:30})),t.addFx(on(t,e,a,o,16774856,16758842,520))}
+  const kW=`
   uniform float alpha;
   uniform float grow;
   uniform float time;
@@ -5615,73 +5615,28 @@ return b&&f("shieldBack",visibleShield,!1),p.push({role:"body",sheet:t.body,fram
     return smoothstep(0.0, 0.03, f) * (1.0 - smoothstep(1.0 - gap - 0.03, 1.0 - gap, f));
   }
   void main() {
-    vec2 p = vUv * 2.0 - 1.0;
-    float r = length(p);
-    float a = atan(p.y, p.x);
-    float t = time;
-    // aro exterior doble y fino
-    float rim = band(r, 0.975, 0.007) + band(r, 0.945, 0.005) * 0.6;
-    // aro de tres tramos, en el sentido del reloj
-    float outer = band(r, 0.885, 0.01) * arcs(a, 3.0, t * 0.08, 0.1);
-    // marcas finas entre los aros, al revés
-    float ticks = band(r, 0.83, 0.014) * arcs(a, 48.0, -t * 0.05, 0.8);
-    // aro de cuatro tramos, al revés
-    float inner = band(r, 0.66, 0.007) * arcs(a, 4.0, -t * 0.12, 0.16);
-    // cruz patada de brazos iguales (simétrica en los dos ejes): los brazos se abren hacia las puntas y acaban en
-    // el aro de tres tramos. Se pliega el plano para dibujar un solo brazo: a lo largo y de través
-    vec2 q = abs(p);
-    vec2 arm = q.x > q.y ? q : q.yx;
-    float half_ = 0.035 + 0.2 * pow(arm.x / 0.86, 2.0);
-    float f = max(arm.y - half_, r - 0.86);
-    float crossLine = 1.0 - smoothstep(0.003, 0.008, abs(f));
-    float crossFill = (1.0 - smoothstep(-0.01, 0.0, f)) * (0.34 + 0.16 * smoothstep(0.1, 0.86, r));
-    // eje de luz por el centro de cada brazo
-    float spine = (1.0 - smoothstep(0.002, 0.005, arm.y)) * (1.0 - smoothstep(0.8, 0.86, r)) * 0.55;
-    // centro: aro pequeño y punto que brilla
-    float core = band(r, 0.13, 0.005) + exp(-r * r * 160.0) * 0.8;
-    float glow = (1.0 - smoothstep(0.0, 1.0, r)) * 0.08;
-    float lines = rim + outer + ticks * 0.7 + inner + crossLine + crossFill + spine + core;
-    // se abre desde el centro: el borde que avanza va más brillante
-    float show = 1.0 - smoothstep(grow - 0.04, grow, r);
-    float edge = exp(-pow((r - grow) * 30.0, 2.0)) * step(grow, 1.02) * 0.8;
-    float hot = clamp(rim + crossLine + spine + core + edge, 0.0, 1.0);
-    vec3 c = mix(vec3(1.0, 0.76, 0.3), vec3(1.0, 0.98, 0.88), hot);
-/* Rune Start */
-vec4 rune =
-    texture2D(
-        runeTex,
-        vUv
-    );
-
-gl_FragColor =
-    vec4(
-        rune.rgb,
-        1.0
-    );
-/* Rune End */
-    /*gl_FragColor = vec4(c, ((lines + glow) * show + edge) * alpha);*/
+    gl_FragColor =
+        vec4(
+            1.0,
+            0.0,
+            1.0,
+            1.0
+        );
   }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;const cv = document.createElement("canvas");
 cv.width=256;
 cv.height=256;
-
 const ctx=cv.getContext("2d");
-
 ctx.fillStyle="black";
 ctx.fillRect(0,0,256,256);
-
 ctx.fillStyle="white";
-
 /* 直線 */
 ctx.fillRect(118,40,20,180);
-
 /* 橫線 */
 ctx.fillRect(40,118,180,20);
-
 const testRune =
     dr(
         new ac(cv)
     );
-  	
   this.mat=new aa({vertexShader:F1,fragmentShader:kW,
 	uniforms:{
 	alpha:{value:1},
@@ -5693,8 +5648,9 @@ const testRune =
   	this.mesh=Vf(e,hc(e,a,o,s),this.mat,6),this.h=e.world3d.heightAt(a,o),this.ps=new Wa(e,160),e.addFx(this.ps);
 	}
   	spark(e,a=[.66,.885,.975][Math.floor(Math.random()*3)]){const o=Math.random()*Math.PI*2;this.ps.emit({x:this.x+Math.cos(o)*this.r*a,y:this.h+4,z:this.y+Math.sin(o)*this.r*a,vy:70+Math.random()*120,life:600+Math.random()*400,s0:6,s1:1,c0:[1,.97,.8],c1:[1,.7,.2],a0:.95*e,twinkle:.03,drag:1})}
-	update(e){const a=this.t;this.t+=e;const o=this.t,s=Math.min(1,o/H0),n=1-(1-s)**3;if(this.mat.uniforms.grow.value=s>=1?1.1:n,this.mat.uniforms.time.value=o/1e3,a<H0)for(let l=0;l<6;l++)this.spark(1,n);const r=o<H0+200?1:.78+.12*Math.sin(o*.006),i=Math.min(1,Math.max(0,(this.ms-o)/400));return this.mat.uniforms.alpha.value=r*i,i>.3&&Math.random()<.35&&this.spark(.7),o<this.ms?!1:(this.ps.stop(),Ou(this.g,this.mesh),!0)}}function zW(t,e,a,o,s=900){return new TW(t,e,a,o,s)}function RW(t,e,a){const o=Ml(t),s=t.world3d.heightAt(e,a);o.emit({x:e,y:s+30,z:a,life:150,s0:26,s1:34,c0:[1,.95,.75],c1:[1,.7,.2],a0:.6});for(let n=0;n<4;n++)o.emit({x:e+(Math.random()-.5)*20,y:s+6,z:a+(Math.random()-.5)*20,vy:90+Math.random()*80,life:500,s0:5,s1:1,c0:[1,.97,.8],c1:[1,.7,.2],a0:.95,twinkle:.03})}function qW(t,e,a){const o=Ml(t),s=t.world3d.heightAt(e,a);o.emit({x:e,y:s+12,z:a,life:160,s0:24,s1:34,c0:[1,1,.92],c1:[1,.75,.3],a0:.6});for(let n=0;n<5;n++){const r=Math.random()*Math.PI*2;o.emit({x:e,y:s+6,z:a,vx:Math.cos(r)*60,vy:120+Math.random()*80,vz:Math.sin(r)*60,life:450,s0:5,s1:2,c0:[1,.97,.85],c1:[1,.7,.25],a0:.9,grav:-500})}}function LW(t,e,a,o=1){const s=Ml(t),n=t.world3d.heightAt(e,a)+28;s.emit({x:e,y:n,z:a,life:34,s0:40*o,s1:38*o,c0:[1,1,1],c1:[.9,.95,1],a0:1}),s.emit({x:e,y:n,z:a,life:34,s0:100*o,s1:96*o,c0:[.6,.8,1],c1:[.5,.7,1],a0:.5}),s.emit({x:e,y:n,z:a,life:380,s0:26*o,s1:3,c0:[.88,.95,1],c1:[.45,.65,1],a0:.6}),Math.random()<.3&&s.emit({x:e,y:n,z:a,vx:(Math.random()-.5)*60,vy:30+Math.random()*40,vz:(Math.random()-.5)*60,life:450,s0:4,s1:1,c0:[1,.97,.85],c1:[1,.8,.4],a0:.9,twinkle:.03})}function DW(t,e,a,o){t.addFx(on(t,e,a,o,14216447,6990079,520));const s=t.world3d.heightAt(e,a),n=new Wa(t,50);for(let r=0;r<40;r++){const i=Math.random()*Math.PI*2,l=Math.sqrt(Math.random())*o;n.emit({x:e+Math.cos(i)*l,y:s+60+Math.random()*40,z:a+Math.sin(i)*l,vy:-60,life:700,s0:6,s1:2,c0:[.85,.93,1],c1:[.4,.6,1],a0:.8,grav:-200})}n.stop(),t.addFx(n)}const FW=`
-  
+	update(e){const a=this.t;this.t+=e;const o=this.t,s=Math.min(1,o/H0),n=1-(1-s)**3;if(this.mat.uniforms.grow.value=s>=1?1.1:n,this.mat.uniforms.time.value=o/1e3,a<H0)for(let l=0;l<6;l++)this.spark(1,n);const r=o<H0+200?1:.78+.12*Math.sin(o*.006),i=Math.min(1,Math.max(0,(this.ms-o)/400));return this.mat.uniforms.alpha.value=r*i,i>.3&&Math.random()<.35&&this.spark(.7),o<this.ms?!1:(this.ps.stop(),Ou(this.g,this.mesh),!0)}}function zW(t,e,a,o,s=900){return new TW(t,e,a,o,s)}function RW(t,e,a){const o=Ml(t),s=t.world3d.heightAt(e,a);o.emit({x:e,y:s+30,z:a,life:150,s0:26,s1:34,c0:[1,.95,.75],c1:[1,.7,.2],a0:.6});for(let n=0;n<4;n++)o.emit({x:e+(Math.random()-.5)*20,y:s+6,z:a+(Math.random()-.5)*20,vy:90+Math.random()*80,life:500,s0:5,s1:1,c0:[1,.97,.8],c1:[1,.7,.2],a0:.95,twinkle:.03})}function qW(t,e,a){const o=Ml(t),s=t.world3d.heightAt(e,a);o.emit({x:e,y:s+12,z:a,life:160,s0:24,s1:34,c0:[1,1,.92],c1:[1,.75,.3],a0:.6});for(let n=0;n<5;n++){const r=Math.random()*Math.PI*2;o.emit({x:e,y:s+6,z:a,vx:Math.cos(r)*60,vy:120+Math.random()*80,vz:Math.sin(r)*60,life:450,s0:5,s1:2,c0:[1,.97,.85],c1:[1,.7,.25],a0:.9,grav:-500})}}function LW(t,e,a,o=1){const s=Ml(t),n=t.world3d.heightAt(e,a)+28;s.emit({x:e,y:n,z:a,life:34,s0:40*o,s1:38*o,c0:[1,1,1],c1:[.9,.95,1],a0:1}),s.emit({x:e,y:n,z:a,life:34,s0:100*o,s1:96*o,c0:[.6,.8,1],c1:[.5,.7,1],a0:.5}),s.emit({x:e,y:n,z:a,life:380,s0:26*o,s1:3,c0:[.88,.95,1],c1:[.45,.65,1],a0:.6}),Math.random()<.3&&s.emit({x:e,y:n,z:a,vx:(Math.random()-.5)*60,vy:30+Math.random()*40,vz:(Math.random()-.5)*60,life:450,s0:4,s1:1,c0:[1,.97,.85],c1:[1,.8,.4],a0:.9,twinkle:.03})}function DW(t,e,a,o){t.addFx(on(t,e,a,o,14216447,6990079,520));const s=t.world3d.heightAt(e,a),n=new Wa(t,50);for(let r=0;r<40;r++){const i=Math.random()*Math.PI*2,l=Math.sqrt(Math.random())*o;n.emit({x:e+Math.cos(i)*l,y:s+60+Math.random()*40,z:a+Math.sin(i)*l,vy:-60,life:700,s0:6,s1:2,c0:[.85,.93,1],c1:[.4,.6,1],a0:.8,grav:-200})}n.stop(),t.addFx(n)}
+	
+	const FW=`
 uniform float time;
   uniform float alpha;
   uniform float grow;
