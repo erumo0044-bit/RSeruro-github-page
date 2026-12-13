@@ -5768,17 +5768,17 @@ ctx.arc(128,128,96,0,Math.PI*2);
 ctx.stroke();
 
 ctx.beginPath();
-ctx.arc(128,128,94,0,Math.PI*2);
+ctx.arc(128,128,90,0,Math.PI*2);
 ctx.stroke();
 
 /* 內圈 */
 ctx.lineWidth = 1;
 
 ctx.beginPath();
-ctx.arc(128,128,86,0,Math.PI*2);
+ctx.arc(128,128,80,0,Math.PI*2);
 ctx.stroke();
 
-function drawSignumRune2(ctx, cx = 128, cy = 128, scale = 0.7, color = "#ffc24d", glow = "#fff7e0") {
+function drawSignumRune2(ctx, cx, cy, scale = 1, color = "#ffc24d", glow = "#fff7e0") {
   ctx.save();
   ctx.translate(cx, cy);
   ctx.scale(scale, scale);
@@ -5919,6 +5919,7 @@ function drawSignumRune2(ctx, cx = 128, cy = 128, scale = 0.7, color = "#ffc24d"
 
   ctx.restore();
 }
+drawSignumRune2(ctx, 128, 128, 0.65, GOLD, HOT);
 
 	const testRune =
     dr(
