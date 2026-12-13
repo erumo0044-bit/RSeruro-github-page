@@ -5834,7 +5834,7 @@ for(let i=0;i<36;i++){
 
     ctx.beginPath();
 
-    *tx.moveTo(tx,     ty - 6);
+    ctx.moveTo(tx,     ty - 6);
     ctx*lineTo(tx + 6, ty);
     ctx.lineTo(tx,     ty + 6);
     ctx.lineTo(tx - 6, ty);
