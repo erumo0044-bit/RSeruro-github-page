@@ -5738,83 +5738,41 @@ class mJ{constructor(e,a,o,s,n=!1){_(this,"view",new fe);_(this,"sprite");_(this
 cv.width=256;
 cv.height=256;
 const ctx=cv.getContext("2d");
+ctx.scale(
+    320/256,
+    320/256
+);
 ctx.clearRect(0,0,256,256);
 const GOLD = "#ffc24d";
 const HOT  = "#fff7e0";
 
 /* 發光 */
 ctx.shadowColor = HOT;
-ctx.shadowBlur = 14;
-ctx.globalCompositeOperation = "lighter";
+ctx.shadowBlur = 4;
+
+// ctx.globalCompositeOperation = "lighter"; 
 ctx.lineCap = "round";
 ctx.lineJoin = "round";
 
-/* 外圈 */
+/* 雙外圈 */
 ctx.strokeStyle = GOLD;
-ctx.lineWidth = 4;
+ctx.lineWidth = 2;
 
 ctx.beginPath();
-ctx.arc(128,128,112,0,Math.PI*2);
+ctx.arc(128,128,88,0,Math.PI*2);
 ctx.stroke();
 
-/* 第二圈 */
 ctx.beginPath();
-ctx.arc(128,128,92,0,Math.PI*2);
+ctx.arc(128,128,84,0,Math.PI*2);
 ctx.stroke();
 
 /* 內圈 */
-ctx.lineWidth = 2;
+ctx.lineWidth = 1;
 
 ctx.beginPath();
 ctx.arc(128,128,70,0,Math.PI*2);
 ctx.stroke();
 
-/* 十字 */
-ctx.lineWidth = 6;
-
-ctx.beginPath();
-ctx.moveTo(128,42);
-ctx.lineTo(128,214);
-ctx.stroke();
-
-ctx.beginPath();
-ctx.moveTo(42,128);
-ctx.lineTo(214,128);
-ctx.stroke();
-
-/* 寬十字 */
-ctx.lineWidth = 4;
-
-ctx.fillStyle = "rgba(255,194,77,0.18)";
-ctx.strokeStyle = GOLD;
-
-/* 垂直聖十字 */
-
-ctx.beginPath();
-
-ctx.moveTo(118,50);
-ctx.lineTo(138,50);
-ctx.lineTo(146,215);
-ctx.lineTo(110,215);
-
-ctx.closePath();
-ctx.fill();
-
-ctx.stroke();
-
-/* 水平聖十字 */
-
-ctx.beginPath();
-
-ctx.moveTo(50,118);
-ctx.lineTo(50,138);
-ctx.lineTo(215,146);
-ctx.lineTo(215,110);
-
-ctx.closePath();
-ctx.fill();
-
-ctx.stroke();
 
 /* 中心光點 */
 const grad =
@@ -5830,77 +5788,145 @@ grad.addColorStop(1,"rgba(255,247,224,0)");
 ctx.fillStyle = grad;
 
 ctx.beginPath();
-ctx.arc(128,128,10,0,Math.PI*2);
+ctx.arc(128,128,8,0,Math.PI*2);
 ctx.fill();
 
-/* 不規則神聖刻度 */
+      // Helper to draw a pointed petal / teardrop shape along local +Y (or rotated)
+      function drawTeardropTip(distFromCenter) {
+        ctx.save();
+        ctx.translate(128, 128 - distFromCenter);
 
-ctx.strokeStyle = HOT;
+        // Outer teardrop outline
+        ctx.beginPath();
+        ctx.moveTo(0, -24);
+        ctx.bezierCurveTo(11, -14, 11, 4, 0, 12);
+        ctx.bezierCurveTo(-11, 4, -11, -14, 0, -24);
+        ctx.stroke();
 
-for(let i=0;i<36;i++){
+        // Inner concentric contour
+        ctx.beginPath();
+        ctx.moveTo(0, -19);
+        ctx.bezierCurveTo(7.5, -12, 7.5, 1, 0, 8);
+        ctx.bezierCurveTo(-7.5, 1, -7.5, -12, 0, -19);
+        ctx.stroke();
 
-    const a = i * Math.PI * 2 / 36;
+        // Inner eye / diamond core
+        ctx.beginPath();
+        ctx.moveTo(0, -13);
+        ctx.quadraticCurveTo(5, -6, 0, 1);
+        ctx.quadraticCurveTo(-5, -6, 0, -13);
+        ctx.stroke();
+        // Center diamond fill
+        ctx.beginPath();
+        ctx.moveTo(0, -9);
+        ctx.lineTo(2.5, -6);
+        ctx.lineTo(0, -3);
+        ctx.lineTo(-2.5, -6);
+        ctx.closePath();
+        ctx.fill();
 
-    let r0;
-    let r1;
-    let width;
+        // Small decorative ticks inside the lower lobe
+        ctx.beginPath();
+        ctx.moveTo(-4, 2);
+        ctx.lineTo(0, 5.5);
+        ctx.lineTo(4, 2);
+        ctx.stroke();
 
-    const g = i % 9;
+        ctx.restore();
+      }
+		
+      // Helper to draw one arm (pointing UP from center)
+      function drawArm() {
+        // Vertical stem rails from center (y=128) up to y=56
+        ctx.beginPath();
+        ctx.moveTo(128 - 2.5, 128 - 8);
+        ctx.lineTo(128 - 2.5, 128 - 64);
+        ctx.moveTo(128 + 2.5, 128 - 8);
+        ctx.lineTo(128 + 2.5, 128 - 64);
+        ctx.stroke();
 
-    if(g === 0){
+        // Center-line dashes & small oval/diamond links along the shaft
+        for (let offset = 14; offset <= 58; offset += 8) {
+          // Small link loop
+          ctx.beginPath();
+          ctx.ellipse(128, 128 - offset, 2.2, 3.2, 0, 0, Math.PI * 2);
+          ctx.stroke();
 
-        /* 四主方向 */
-        r0 = 86;
-        r1 = 118;
-        width = 4.5;
+          // Tiny side notches
+          ctx.beginPath();
+          ctx.moveTo(128 - 4.5, 128 - offset);
+          ctx.lineTo(128 - 2.5, 128 - offset);
+          ctx.moveTo(128 + 2.5, 128 - offset);
+          ctx.lineTo(128 + 4.5, 128 - offset);
+          ctx.stroke();
+        }
 
-    }else if(g === 2 || g === 5 || g === 8){
+        // Ornate teardrop tip at the end of the arm
+        drawTeardropTip(64);
+      }
 
-        /* 長刻度 */
-        r0 = 92;
-        r1 = 110;
-        width = 3;
+      // 3. Draw 4 cardinal arms (Top, Right, Bottom, Left)
+      for (let i = 0; i < 4; i++) {
+        ctx.save();
+        ctx.translate(128, 128);
+        ctx.rotate((i * Math.PI) / 2);
+        ctx.translate(-128, -128);
+        drawArm();
+        ctx.restore();
+      }
 
-    }else if(g === 3 || g === 9){
+      // 4. Central diamond & cross medallion
+      // Outer rotated square (diamond)
+      ctx.beginPath();
+      ctx.moveTo(128, 128 - 14);
+      ctx.lineTo(128 + 14, 128);
+      ctx.lineTo(128, 128 + 14);
+      ctx.lineTo(128 - 14, 128);
+      ctx.closePath();
+      ctx.stroke();
 
-        /* 中刻度 */
-        r0 = 96;
-        r1 = 108;
-        width = 2.5;
+      // Inner rotated square
+      ctx.beginPath();
+      ctx.moveTo(128, 128 - 10);
+      ctx.lineTo(128 + 10, 128);
+      ctx.lineTo(128, 128 + 10);
+      ctx.lineTo(128 - 10, 128);
+      ctx.closePath();
+      ctx.stroke();
 
-    }else if(g === 6){
+      // Central cross bars
+      ctx.fillRect(128 - 1, 128 - 7, 2, 5);
+      ctx.fillRect(128 - 1, 128 + 2, 2, 5);
+      ctx.fillRect(128 - 7, 128 - 1, 5, 2);
+      ctx.fillRect(128 + 2, 128 - 1, 5, 2);
 
-        /* 特殊短粗刻度 */
-        r0 = 90;
-        r1 = 102;
-        width = 3.5;
+      // Tiny corner dots inside diamond
+      const corners = [
+        [-5, -5],
+        [5, -5],
+        [5, 5],
+        [-5, 5],
+      ];
+      for (const [dx, dy] of corners) {
+        ctx.fillRect(128 + dx - 1, 128 + dy - 1, 2, 2);
+      }
 
-    }else{
+      // 5. Four diagonal leaf/petal spikes at 45°, 135°, 225°, 315°
+      for (let i = 0; i < 4; i++) {
+        const angle = Math.PI / 4 + (i * Math.PI) / 2;
+        ctx.save();
+        ctx.translate(128, 128);
+        ctx.rotate(angle);
 
-        /* 普通刻度 */
-        r0 = 98;
-        r1 = 104;
-        width = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.quadraticCurveTo(4.5, -20, 0, -27);
+        ctx.quadraticCurveTo(-4.5, -20, 0, -14);
+        ctx.fill();
 
-    }
+        ctx.restore();
 
-    ctx.lineWidth = width;
-
-    ctx.beginPath();
-
-    ctx.moveTo(
-        128 + Math.cos(a) * r0,
-        128 + Math.sin(a) * r0
-    );
-
-    ctx.lineTo(
-        128 + Math.cos(a) * r1,
-        128 + Math.sin(a) * r1
-    );
-
-    ctx.stroke();
-
-    /* 四方向菱形標記 */
+/* 四方向菱形標記 */
 
     if(g === 0){
 
@@ -5917,10 +5943,10 @@ for(let i=0;i<36;i++){
 
     ctx.beginPath();
 
-    ctx.moveTo(tx,      ty - 12);
-    ctx.lineTo(tx + 12, ty);
-    ctx.lineTo(tx,      ty + 12);
-    ctx.lineTo(tx - 12, ty);
+    ctx.moveTo(tx,      ty - 8);
+    ctx.lineTo(tx + 8, ty);
+    ctx.lineTo(tx,      ty + 8);
+    ctx.lineTo(tx - 8, ty);
 
     ctx.closePath();
     ctx.stroke();
@@ -5929,47 +5955,18 @@ for(let i=0;i<36;i++){
 
     ctx.beginPath();
 
-    ctx.moveTo(tx,     ty - 6);
-    ctx.lineTo(tx + 6, ty);
-    ctx.lineTo(tx,     ty + 6);
-    ctx.lineTo(tx - 6, ty);
+    ctx.moveTo(tx,     ty - 4);
+    ctx.lineTo(tx + 4, ty);
+    ctx.lineTo(tx,     ty + 4);
+    ctx.lineTo(tx - 4, ty);
 
     ctx.closePath();
     ctx.stroke();
 
     }
 }
-	
-	/* 四段內環 */
 
-ctx.strokeStyle = GOLD;
-ctx.lineWidth = 3;
-
-for(const start of [
-
-    -Math.PI * 0.08,
-
-     Math.PI * 0.42,
-
-     Math.PI * 0.92,
-
-     Math.PI * 1.42
-
-]){
-
-    ctx.beginPath();
-
-    ctx.arc(
-        128,
-        128,
-        58,
-        start,
-        start + Math.PI * 0.23
-    );
-
-    ctx.stroke();
-}
-	/* 中心神聖菱形 */
+/* 中心神聖菱形 */
 
 ctx.strokeStyle = HOT;
 ctx.lineWidth = 2;
@@ -6012,32 +6009,7 @@ ctx.moveTo(120,128);
 ctx.lineTo(136,128);
 ctx.stroke();
 
-	/* 三段外環 (Signum Crucis Outer Ring) */
 
-ctx.strokeStyle = GOLD;
-ctx.lineWidth = 5;
-
-for(const start of [
-
-    -Math.PI * 0.15,
-     Math.PI * 0.52,
-     Math.PI * 1.19
-
-]){
-
-    ctx.beginPath();
-
-    ctx.arc(
-        128,
-        128,
-        88,
-        start,
-        start + Math.PI * 0.42
-    );
-
-    ctx.stroke();
-
-}
 	const testRune =
     dr(
         new ac(cv)
