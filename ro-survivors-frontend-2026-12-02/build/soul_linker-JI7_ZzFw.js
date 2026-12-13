@@ -5687,24 +5687,45 @@ ctx.moveTo(42,128);
 ctx.lineTo(214,128);
 ctx.stroke();
 
-/* 斜向聖印 */
-ctx.lineWidth = 3;
+/* 寬十字 */
+ctx.lineWidth = 4;
+
+ctx.fillStyle = "rgba(255,194,77,0.18)";
+ctx.strokeStyle = GOLD;
+
+/* 垂直聖十字 */
 
 ctx.beginPath();
-ctx.moveTo(74,74);
-ctx.lineTo(182,182);
+
+ctx.moveTo(118,50);
+ctx.lineTo(138,50);
+ctx.lineTo(146,215);
+ctx.lineTo(110,215);
+
+ctx.closePath();
+ctx.fill();
+
 ctx.stroke();
 
+/* 水平聖十字 */
+
 ctx.beginPath();
-ctx.moveTo(182,74);
-ctx.lineTo(74,182);
+
+ctx.moveTo(50,118);
+ctx.lineTo(50,138);
+ctx.lineTo(215,146);
+ctx.lineTo(215,110);
+
+ctx.closePath();
+ctx.fill();
+
 ctx.stroke();
 
 /* 中心光點 */
 const grad =
     ctx.createRadialGradient(
         128,128,0,
-        128,128,24
+        128,128,10
     );
 
 grad.addColorStop(0,"#fffef2");
@@ -5714,94 +5735,116 @@ grad.addColorStop(1,"rgba(255,247,224,0)");
 ctx.fillStyle = grad;
 
 ctx.beginPath();
-ctx.arc(128,128,24,0,Math.PI*2);
+ctx.arc(128,128,10,0,Math.PI*2);
 ctx.fill();
 
-/* 外圈刻度 */
+/* 不規則神聖刻度 */
+
 ctx.strokeStyle = HOT;
 
-for(let i=0;i<48;i++){
+for(let i=0;i<36;i++){
 
-    const a=i*Math.PI*2/48;
+    const a = i * Math.PI * 2 / 48;
 
-	const r0=96;
-	const r1=(i%4===0)?114:104;
+    let r0;
+    let r1;
+    let width;
+
+    const g = i % 12;
+
+    if(g === 0){
+
+        /* 四主方向 */
+        r0 = 86;
+        r1 = 118;
+        width = 4.5;
+
+    }else if(g === 2 || g === 5 || g === 8){
+
+        /* 長刻度 */
+        r0 = 92;
+        r1 = 110;
+        width = 3;
+
+    }else if(g === 3 || g === 9){
+
+        /* 中刻度 */
+        r0 = 96;
+        r1 = 108;
+        width = 2.5;
+
+    }else if(g === 6){
+
+        /* 特殊短粗刻度 */
+        r0 = 90;
+        r1 = 102;
+        width = 3.5;
+
+    }else{
+
+        /* 普通刻度 */
+        r0 = 98;
+        r1 = 104;
+        width = 1.5;
+
+    }
+
+    ctx.lineWidth = width;
 
     ctx.beginPath();
 
     ctx.moveTo(
-        128+Math.cos(a)*r0,
-        128+Math.sin(a)*r0
+        128 + Math.cos(a) * r0,
+        128 + Math.sin(a) * r0
     );
 
     ctx.lineTo(
-        128+Math.cos(a)*r1,
-        128+Math.sin(a)*r1
-    );
-
-    ctx.stroke();
-}
-	
-/* 四方聖印 */
-ctx.strokeStyle = HOT;
-ctx.lineWidth = 4;
-
-for(const a of [
-    0,
-    Math.PI * 0.5,
-    Math.PI,
-    Math.PI * 1.5
-]){
-
-    ctx.beginPath();
-
-    ctx.moveTo(
-        128 + Math.cos(a) * 76,
-        128 + Math.sin(a) * 76
-    );
-
-    ctx.lineTo(
-        128 + Math.cos(a) * 90,
-        128 + Math.sin(a) * 90
+        128 + Math.cos(a) * r1,
+        128 + Math.sin(a) * r1
     );
 
     ctx.stroke();
 
-    /* 小三角 */
+    /* 四方向菱形標記 */
+
+    if(g === 0){
+
     const tx =
-        128 + Math.cos(a) * 96;
+        128 + Math.cos(a) * 126;
 
     const ty =
-        128 + Math.sin(a) * 96;
+        128 + Math.sin(a) * 126;
 
-    const px =
-        Math.cos(a + Math.PI * 0.5);
+    ctx.strokeStyle = HOT;
+    ctx.lineWidth = 2.5;
 
-    const py =
-        Math.sin(a + Math.PI * 0.5);
+    /* 外菱形 */
 
     ctx.beginPath();
 
-    ctx.moveTo(
-        tx,
-        ty
-    );
-
-    ctx.lineTo(
-        tx + px * 5,
-        ty + py * 5
-    );
-
-    ctx.lineTo(
-        tx - px * 5,
-        ty - py * 5
-    );
+    ctx.moveTo(tx,      ty - 12);
+    ctx.lineTo(tx + 12, ty);
+    ctx.lineTo(tx,      ty + 12);
+    ctx.lineTo(tx - 12, ty);
 
     ctx.closePath();
+    ctx.stroke();
 
-    ctx.fillStyle = HOT;
-    ctx.fill();
+    /* 內菱形 */
+
+    ctx.beginPath();
+
+    *tx.moveTo(tx,     ty - 6);
+    ctx*lineTo(tx + 6, ty);
+    ctx.lineTo(tx,     ty + 6);
+    ctx.lineTo(tx - 6, ty);
+
+    ctx.closePath();
+    ctx.stroke();
+
+    }
 }
+	
 	/* 四段內環 */
 
 ctx.strokeStyle = GOLD;
@@ -5834,14 +5877,14 @@ for(const start of [
 	/* 中心神聖菱形 */
 
 ctx.strokeStyle = HOT;
-ctx.lineWidth = 3;
+ctx.lineWidth = 2;
 
 ctx.beginPath();
 
-ctx.moveTo(128,108);
-ctx.lineTo(148,128);
-ctx.lineTo(128,148);
-ctx.lineTo(108,128);
+ctx.moveTo(128,98);
+ctx.lineTo(166,128);
+ctx.lineTo(128,166);
+ctx.lineTo(98,128);
 
 ctx.closePath();
 ctx.stroke();
@@ -5852,10 +5895,10 @@ ctx.lineWidth = 2;
 
 ctx.beginPath();
 
-ctx.moveTo(128,118);
-ctx.lineTo(138,128);
-ctx.lineTo(128,138);
-ctx.lineTo(118,128);
+ctx.moveTo(128,114);
+ctx.lineTo(142,128);
+ctx.lineTo(128,142);
+ctx.lineTo(114,128);
 
 ctx.closePath();
 ctx.stroke();
