@@ -5615,15 +5615,28 @@ return b&&f("shieldBack",visibleShield,!1),p.push({role:"body",sheet:t.body,fram
     return smoothstep(0.0, 0.03, f) * (1.0 - smoothstep(1.0 - gap - 0.03, 1.0 - gap, f));
   }
   void main() {
-    vec4 rune =
-        texture2D(
-            runeTex,
-            vUv
-        );
+	vec2 uv = vUv - 0.5;
+	float rot = time * 0.15;
+	float cs = cos(rot);
+	float sn = sin(rot);
+	uv = vec2(
+    uv.x * cs - uv.y * sn,
+    uv.x * sn + uv.y * cs
+);
+	uv += 0.5;
+	vec4 rune =
+    texture2D(
+        runeTex,
+        uv
+    );
+
+	float pulse =
+    0.85 +
+    0.15 * sin(time * 3.0);
 
     gl_FragColor =
         vec4(
-            rune.rgb,
+            rune.rgb * pulse,
             rune.a
         );
 }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;const cv = document.createElement("canvas");
@@ -5788,6 +5801,104 @@ for(const a of [
 
     ctx.fillStyle = HOT;
     ctx.fill();
+}
+	/* 四段內環 */
+
+ctx.strokeStyle = GOLD;
+ctx.lineWidth = 3;
+
+for(const start of [
+
+    -Math.PI * 0.08,
+
+     Math.PI * 0.42,
+
+     Math.PI * 0.92,
+
+     Math.PI * 1.42
+
+]){
+
+    ctx.beginPath();
+
+    ctx.arc(
+        128,
+        128,
+        58,
+        start,
+        start + Math.PI * 0.23
+    );
+
+    ctx.stroke();
+}
+	/* 中心神聖菱形 */
+
+ctx.strokeStyle = HOT;
+ctx.lineWidth = 3;
+
+ctx.beginPath();
+
+ctx.moveTo(128,108);
+ctx.lineTo(148,128);
+ctx.lineTo(128,148);
+ctx.lineTo(108,128);
+
+ctx.closePath();
+ctx.stroke();
+
+/* 內部小菱形 */
+
+ctx.lineWidth = 2;
+
+ctx.beginPath();
+
+ctx.moveTo(128,118);
+ctx.lineTo(138,128);
+ctx.lineTo(128,138);
+ctx.lineTo(118,128);
+
+ctx.closePath();
+ctx.stroke();
+
+/* 中心十字 */
+
+ctx.lineWidth = 2;
+
+ctx.beginPath();
+ctx.moveTo(128,120);
+ctx.lineTo(128,136);
+ctx.stroke();
+
+ctx.beginPath();
+ctx.moveTo(120,128);
+ctx.lineTo(136,128);
+ctx.stroke();
+
+	/* 三段外環 (Signum Crucis Outer Ring) */
+
+ctx.strokeStyle = GOLD;
+ctx.lineWidth = 5;
+
+for(const start of [
+
+    -Math.PI * 0.15,
+     Math.PI * 0.52,
+     Math.PI * 1.19
+
+]){
+
+    ctx.beginPath();
+
+    ctx.arc(
+        128,
+        128,
+        84,
+        start,
+        start + Math.PI * 0.45
+    );
+
+    ctx.stroke();
+
 }
 	const testRune =
     dr(
