@@ -5626,18 +5626,20 @@ return b&&f("shieldBack",visibleShield,!1),p.push({role:"body",sheet:t.body,fram
             rune.rgb,
             rune.a
         );
-  }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;const cv = document.createElement("canvas");
+}`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;const cv = document.createElement("canvas");
 cv.width=256;
 cv.height=256;
 const ctx=cv.getContext("2d");
 ctx.clearRect(0,0,256,256);
-
 const GOLD = "#ffc24d";
 const HOT  = "#fff7e0";
 
 /* 發光 */
 ctx.shadowColor = HOT;
 ctx.shadowBlur = 14;
+ctx.globalCompositeOperation = "lighter";
+ctx.lineCap = "round";
+ctx.lineJoin = "round";
 
 /* 外圈 */
 ctx.strokeStyle = GOLD;
@@ -5686,10 +5688,20 @@ ctx.lineTo(74,182);
 ctx.stroke();
 
 /* 中心光點 */
-ctx.fillStyle = HOT;
+const grad =
+    ctx.createRadialGradient(
+        128,128,0,
+        128,128,24
+    );
+
+grad.addColorStop(0,"#fffef2");
+grad.addColorStop(0.35,"#fff7e0");
+grad.addColorStop(1,"rgba(255,247,224,0)");
+
+ctx.fillStyle = grad;
 
 ctx.beginPath();
-ctx.arc(128,128,10,0,Math.PI*2);
+ctx.arc(128,128,24,0,Math.PI*2);
 ctx.fill();
 
 /* 外圈刻度 */
@@ -5699,8 +5711,8 @@ for(let i=0;i<48;i++){
 
     const a=i*Math.PI*2/48;
 
-    const r0=98;
-    const r1=(i%4===0)?112:106;
+	const r0=96;
+	const r1=(i%4===0)?114:104;
 
     ctx.beginPath();
 
@@ -5715,13 +5727,81 @@ for(let i=0;i<48;i++){
     );
 
     ctx.stroke();
-}const testRune =
+}
+	
+/* 四方聖印 */
+ctx.strokeStyle = HOT;
+ctx.lineWidth = 4;
+
+for(const a of [
+    0,
+    Math.PI * 0.5,
+    Math.PI,
+    Math.PI * 1.5
+]){
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        128 + Math.cos(a) * 76,
+        128 + Math.sin(a) * 76
+    );
+
+    ctx.lineTo(
+        128 + Math.cos(a) * 90,
+        128 + Math.sin(a) * 90
+    );
+
+    ctx.stroke();
+
+    /* 小三角 */
+    const tx =
+        128 + Math.cos(a) * 96;
+
+    const ty =
+        128 + Math.sin(a) * 96;
+
+    const px =
+        Math.cos(a + Math.PI * 0.5);
+
+    const py =
+        Math.sin(a + Math.PI * 0.5);
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        tx,
+        ty
+    );
+
+    ctx.lineTo(
+        tx + px * 5,
+        ty + py * 5
+    );
+
+    ctx.lineTo(
+        tx - px * 5,
+        ty - py * 5
+    );
+
+    ctx.closePath();
+
+    ctx.fillStyle = HOT;
+    ctx.fill();
+}
+	const testRune =
     dr(
         new ac(cv)
     );
 	testRune.needsUpdate = true;
-	testRune.flipY = false;
+
+	// testRune.flipY = false;
+	
 	testRune.generateMipmaps = false;
+	
+	testRune.wrapS = ol;
+	testRune.wrapT = ol;
+
   this.mat=new aa({vertexShader:F1,fragmentShader:kW,
 	uniforms:{
 	alpha:{value:1},
