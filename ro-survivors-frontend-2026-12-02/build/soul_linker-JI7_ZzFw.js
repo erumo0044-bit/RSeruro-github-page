@@ -5764,162 +5764,161 @@ ctx.strokeStyle = GOLD;
 ctx.lineWidth = 2;
 
 ctx.beginPath();
-ctx.arc(128,128,88,0,Math.PI*2);
+ctx.arc(128,128,96,0,Math.PI*2);
 ctx.stroke();
 
 ctx.beginPath();
-ctx.arc(128,128,84,0,Math.PI*2);
+ctx.arc(128,128,94,0,Math.PI*2);
 ctx.stroke();
 
 /* 內圈 */
 ctx.lineWidth = 1;
 
 ctx.beginPath();
-ctx.arc(128,128,70,0,Math.PI*2);
+ctx.arc(128,128,86,0,Math.PI*2);
 ctx.stroke();
 
-const scale = 1
-// 順時針追蹤四臂外輪廓（單一閉合路徑，中心無接縫）
-  function tracePerimeter() {
-    const w = 5.5;
-    ctx.beginPath();
-
-    for (let i = 0; i < 4; i++) {
-      const ang = (i * Math.PI) / 2;
-      const cs = Math.cos(ang);
-      const sn = Math.sin(ang);
-      const tx = (x, y) => 128 + (x * cs - y * sn) * scale;
-      const ty = (x, y) => 128 + (x * sn + y * cs) * scale;
-      const moveTo = (x, y) => ctx.moveTo(tx(x, y), ty(x, y));
-      const lineTo = (x, y) => ctx.lineTo(tx(x, y), ty(x, y));
-      const bezier = (x1, y1, x2, y2, x3, y3) =>
-        ctx.bezierCurveTo(tx(x1, y1), ty(x1, y1), tx(x2, y2), ty(x2, y2), tx(x3, y3), ty(x3, y3));
-      const quad = (x1, y1, x2, y2) =>
-        ctx.quadraticCurveTo(tx(x1, y1), ty(x1, y1), tx(x2, y2), ty(x2, y2));
-
-      if (i === 0) moveTo(-w, -w);
-
-      // 左側主幹 + 倒鉤缺口
-      lineTo(-w, -30);
-      lineTo(-10, -33);
-      lineTo(-8, -37);
-      lineTo(-10.5, -39);
-      quad(-11, -56, -6, -70);
-
-      // 左側捲葉（鳶尾花弧捲）
-      bezier(-14, -68, -24, -65, -28, -72);
-      bezier(-32, -78, -28, -86, -21, -86);
-      bezier(-16, -86, -15, -80, -19, -78);
-      quad(-14, -75, -6, -78);
-
-      // 左側矛尖
-      lineTo(-13, -90);
-      quad(-6, -102, 0, -116);
-
-      // 右側矛尖（鏡像）
-      quad(6, -102, 13, -90);
-      lineTo(6, -78);
-
-      // 右側捲葉
-      quad(14, -75, 19, -78);
-      bezier(15, -80, 16, -86, 21, -86);
-      bezier(28, -86, 32, -78, 28, -72);
-      bezier(24, -65, 14, -68, 6, -70);
-
-      // 右側主幹 + 倒鉤缺口
-      quad(11, -56, 10.5, -39);
-      lineTo(8, -37);
-      lineTo(10, -33);
-      lineTo(w, -30);
-      lineTo(w, -w);
-    }
-    ctx.closePath();
-  }
-
+function drawSignumRune2(ctx, cx = 128, cy = 128, scale = 0.7, color = "#ffc24d", glow = "#fff7e0") {
   ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  ctx.fillStyle = color;
+  ctx.strokeStyle = color;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
+  ctx.shadowColor = glow;
+  ctx.shadowBlur = 4;
 
-  tracePerimeter();
+  // 1. 中央厚圓環
+  ctx.beginPath();
+  ctx.lineWidth = 10.5;
+  ctx.arc(0, 0, 20.5, 0, Math.PI * 2);
+  ctx.stroke();
 
-  // 1. 金色發光本體
-  ctx.shadowColor = HOT;
-  ctx.shadowBlur = 6;
-  ctx.fillStyle = GOLD;
+  // 2. 環內十字架（帶微擴端點）
+  ctx.beginPath();
+  ctx.lineWidth = 2.6;
+  ctx.moveTo(0, -11.5);
+  ctx.lineTo(0, 15.5); // 向下連接底部主幹
+  ctx.moveTo(-11.5, 0);
+  ctx.lineTo(11.5, 0);
+  ctx.stroke();
+
+  // 十字端點小橫線
+  ctx.fillRect(-3, -12, 6, 2);
+  ctx.fillRect(-12, -3, 2, 6);
+  ctx.fillRect(10, -3, 2, 6);
+
+  // 3. 四組對角光芒（每組：1 條直尖芒 + 2 條波浪火焰）
+  function drawWavyRay(side) {
+    ctx.beginPath();
+    ctx.lineWidth = 2.4;
+    ctx.moveTo(side * 6, -24);
+    ctx.bezierCurveTo(side * 10, -30, side * 5, -36, side * 9, -43);
+    ctx.bezierCurveTo(side * 12, -48, side * 7, -53, side * 9, -58);
+    ctx.stroke();
+  }
+
+  for (let i = 0; i < 4; i++) {
+    ctx.save();
+    ctx.rotate(Math.PI / 4 + (i * Math.PI) / 2);
+
+    // 中央直尖刺
+    ctx.beginPath();
+    ctx.moveTo(-1.8, -24);
+    ctx.lineTo(0, -61);
+    ctx.lineTo(1.8, -24);
+    ctx.closePath();
+    ctx.fill();
+
+    // 兩側波浪光芒
+    drawWavyRay(-1);
+    drawWavyRay(1);
+
+    ctx.restore();
+  }
+
+  // 4. 左右水平臂（紡錘膨大 + 十字末端）
+  for (const dir of [-1, 1]) {
+    ctx.save();
+    ctx.scale(dir, 1);
+
+    ctx.beginPath();
+    ctx.moveTo(24, -4);
+    ctx.quadraticCurveTo(36, -8, 46, -4);
+    ctx.lineTo(50, -4);
+    ctx.lineTo(50, -9);
+    ctx.lineTo(56, -9);
+    ctx.lineTo(56, -4);
+    ctx.lineTo(62, -4);
+    ctx.lineTo(62, 4);
+    ctx.lineTo(56, 4);
+    ctx.lineTo(56, 9);
+    ctx.lineTo(50, 9);
+    ctx.lineTo(50, 4);
+    ctx.lineTo(46, 4);
+    ctx.quadraticCurveTo(36, 8, 24, 4);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // 5. 上方權杖頂端（膨大 + 小橫樑 + 柱身 + 平頂帽）
+  ctx.beginPath();
+  ctx.moveTo(-3.5, -24);
+  ctx.quadraticCurveTo(-7.5, -37, -4.5, -48);
+  ctx.lineTo(-4.5, -52);
+  ctx.lineTo(-9.5, -52);
+  ctx.lineTo(-9.5, -58);
+  ctx.lineTo(-4.5, -58);
+  ctx.quadraticCurveTo(-3, -64, -5, -69);
+  ctx.lineTo(-3, -72);
+  ctx.lineTo(-3, -104);
+  ctx.lineTo(-6, -106);
+  ctx.lineTo(-6, -109);
+  ctx.lineTo(6, -109);
+  ctx.lineTo(6, -106);
+  ctx.lineTo(3, -104);
+  ctx.lineTo(3, -72);
+  ctx.lineTo(5, -69);
+  ctx.quadraticCurveTo(3, -64, 4.5, -58);
+  ctx.lineTo(9.5, -58);
+  ctx.lineTo(9.5, -52);
+  ctx.lineTo(4.5, -52);
+  ctx.lineTo(4.5, -48);
+  ctx.quadraticCurveTo(7.5, -37, 3.5, -24);
+  ctx.closePath();
   ctx.fill();
 
-  // 2. 外層金邊 + 內層亮白輪廓線
-  ctx.shadowBlur = 0;
-  ctx.strokeStyle = GOLD;
-  ctx.lineWidth = 4 * scale;
-  ctx.stroke();
-
-  ctx.strokeStyle = HOT;
-  ctx.lineWidth = 1.6 * scale;
-  ctx.stroke();
+  // 6. 下方長矛柄（水滴膨大 + 細柄 + 菱形節 + 尖端）
+  ctx.beginPath();
+  ctx.moveTo(-3.5, 24);
+  ctx.bezierCurveTo(-6, 38, -10, 46, -9, 55);
+  ctx.quadraticCurveTo(-8, 62, -3, 64);
+  ctx.lineTo(-3, 90);
+  ctx.lineTo(-6.5, 93);
+  ctx.lineTo(-3, 96);
+  ctx.lineTo(-2.5, 104);
+  ctx.lineTo(-4, 106);
+  ctx.lineTo(-2, 108);
+  ctx.lineTo(-1.5, 116);
+  ctx.quadraticCurveTo(0, 118, 1.5, 116);
+  ctx.lineTo(2, 108);
+  ctx.lineTo(4, 106);
+  ctx.lineTo(2.5, 104);
+  ctx.lineTo(3, 96);
+  ctx.lineTo(6.5, 93);
+  ctx.lineTo(3, 90);
+  ctx.lineTo(3, 64);
+  ctx.quadraticCurveTo(8, 62, 9, 55);
+  ctx.bezierCurveTo(10, 46, 6, 38, 3.5, 24);
+  ctx.closePath();
+  ctx.fill();
 
   ctx.restore();
-
-
-/* 中心神聖菱形 */
-
-ctx.strokeStyle = HOT;
-ctx.lineWidth = 2;
-
-ctx.beginPath();
-
-ctx.moveTo(128,96);
-ctx.lineTo(160,128);
-ctx.lineTo(128,160);
-ctx.lineTo(96,128);
-
-ctx.closePath();
-ctx.stroke();
-
-/* 內部小菱形 */
-
-ctx.lineWidth = 2;
-
-ctx.beginPath();
-
-ctx.moveTo(128,114);
-ctx.lineTo(142,128);
-ctx.lineTo(128,142);
-ctx.lineTo(114,128);
-
-ctx.closePath();
-ctx.stroke();
-
-/* 中心十字 */
-
-ctx.lineWidth = 2;
-
-ctx.beginPath();
-ctx.moveTo(128,120);
-ctx.lineTo(128,136);
-ctx.stroke();
-
-ctx.beginPath();
-ctx.moveTo(120,128);
-ctx.lineTo(136,128);
-ctx.stroke();
-
-/* 中心光點 */
-const grad =
-    ctx.createRadialGradient(
-        128,128,0,
-        128,128,10
-    );
-
-grad.addColorStop(0,"#fffef2");
-grad.addColorStop(0.35,"#fff7e0");
-grad.addColorStop(1,"rgba(255,247,224,0)");
-
-ctx.fillStyle = grad;
-ctx.beginPath();
-ctx.arc(128,128,8,0,Math.PI*2);
-ctx.fill();
-
+}
 
 	const testRune =
     dr(
