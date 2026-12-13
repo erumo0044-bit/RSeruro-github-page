@@ -5647,13 +5647,17 @@ return b&&f("shieldBack",visibleShield,!1),p.push({role:"body",sheet:t.body,fram
     float hot = clamp(rim + crossLine + spine + core + edge, 0.0, 1.0);
     vec3 c = mix(vec3(1.0, 0.76, 0.3), vec3(1.0, 0.98, 0.88), hot);
 /* Rune Start */
-    gl_FragColor =
-        vec4(
-            vUv.x,
-            vUv.y,
-            0.0,
-            1.0
-        );
+vec4 rune =
+    texture2D(
+        runeTex,
+        vUv
+    );
+
+gl_FragColor =
+    vec4(
+        rune.rgb,
+        1.0
+    );
 /* Rune End */
     /*gl_FragColor = vec4(c, ((lines + glow) * show + edge) * alpha);*/
   }`,H0=380;class TW{constructor(e,a,o,s,n){_(this,"view",new fe);_(this,"mesh");_(this,"mat");_(this,"ps");_(this,"t",0);_(this,"h");this.g=e,this.x=a,this.y=o,this.r=s,this.ms=n;const cv = document.createElement("canvas");
