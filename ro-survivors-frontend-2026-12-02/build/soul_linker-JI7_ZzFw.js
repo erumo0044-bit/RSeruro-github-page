@@ -5948,7 +5948,7 @@ function drawSignumRune2(ctx, cx, cy, scale = 1, color = "#ffc24d", glow = "#fff
   metal.addColorStop(1.00,"#fff4cb");
 
   ctx.fillStyle = metal;
-  ctx.strokeStyle = metal;
+  ctx.strokeStyle = color;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   ctx.shadowColor = glow;
@@ -6040,7 +6040,7 @@ for(let i=0;i<10;i++){
     // 中央直尖刺
     ctx.beginPath();
     ctx.moveTo(-1.8, -24);
-    ctx.lineTo(0, -61);
+    ctx.lineTo(0, -81);
     ctx.lineTo(1.8, -24);
     ctx.closePath();
     ctx.fill();
