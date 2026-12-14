@@ -5959,6 +5959,55 @@ function drawSignumRune2(ctx, cx, cy, scale = 1, color = "#ffc24d", glow = "#fff
   ctx.lineWidth = 10.5;
   ctx.arc(0, 0, 20.5, 0, Math.PI * 2);
   ctx.stroke();
+  
+  /* 厚圓環 10 個鑲空圓孔 */
+ctx.save();
+ctx.globalCompositeOperation =
+    "destination-out";
+
+for(let i=0;i<10;i++){
+
+    const a = i * Math.PI * 2 / 10;
+    const x = Math.cos(a) * 20.5;
+    const y = Math.sin(a) * 20.5;
+    ctx.beginPath();
+    ctx.arc(
+        x,
+        y,
+        3.5,    // 半徑
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();}
+ctx.restore();
+
+/* 補描邊讓孔更清楚 */
+ctx.strokeStyle = HOT;
+ctx.lineWidth = 0.6;
+
+for(let i=0;i<10;i++){
+
+    const a =
+        i * Math.PI * 2 / 10;
+
+    const x =
+        Math.cos(a) * 20.5;
+
+    const y =
+        Math.sin(a) * 20.5;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x,
+        y,
+        3.5,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.stroke();
+}
 
   // 2. 環內十字架（帶微擴端點）
   ctx.beginPath();
@@ -6035,7 +6084,7 @@ ctx.globalCompositeOperation = "destination-out";
 ctx.beginPath();
 
 ctx.ellipse(
-    42,     // 位於紡錘膨大中央
+    36,     // 位於紡錘膨大中央
     0,
     3,      // 短軸 3px
     6,      // 長軸 6px
@@ -6056,7 +6105,7 @@ ctx.lineWidth = 0.8;
 ctx.beginPath();
 
 ctx.ellipse(
-    42,
+    36,
     0,
     3,
     6,
@@ -6133,10 +6182,10 @@ ctx.lineWidth = 3;
 
 for(const start of [
 
-    Math.PI * 0.25,
-    Math.PI * 0.75,
-    Math.PI * 1.25,
-    Math.PI * 1.75
+    Math.PI * 0.125,
+    Math.PI * 0.625,
+    Math.PI * 1.125,
+    Math.PI * 1.625
 
 ]){
 
@@ -6147,7 +6196,7 @@ for(const start of [
         128,
         80,
         start,
-        start + Math.PI * 0.30
+        start + Math.PI * 0.25
     );
 
     ctx.stroke();
