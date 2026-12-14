@@ -5759,6 +5759,24 @@ ctx.shadowBlur = 4;
 ctx.lineCap = "round";
 ctx.lineJoin = "round";
 
+/* 最外圈 */
+ctx.strokeStyle =
+"rgba(255,247,224,0.18)";
+
+ctx.lineWidth = 1;
+
+ctx.beginPath();
+
+ctx.arc(
+    128,
+    128,
+    104,
+    0,
+    Math.PI*2
+);
+
+ctx.stroke();
+
 /* 雙外圈 */
 ctx.strokeStyle = GOLD;
 ctx.lineWidth = 2;
@@ -5777,6 +5795,82 @@ ctx.lineWidth = 1;
 ctx.beginPath();
 ctx.arc(128,128,80,0,Math.PI*2);
 ctx.stroke();
+
+/* 中間細環 */
+
+ctx.strokeStyle = HOT;
+ctx.lineWidth = 1;
+
+ctx.beginPath();
+ctx.arc(
+    128,
+    128,
+    72,
+    0,
+    Math.PI*2
+);
+ctx.stroke();
+
+/* 12葉片聖印 (尖端朝向圓心) */
+
+ctx.fillStyle = HOT;
+ctx.strokeStyle = GOLD;
+ctx.lineWidth = 0.8;
+
+for(let i=0;i<12;i++){
+
+    const a =
+        i * Math.PI * 2 / 12;
+
+    const x =
+        128 +
+        Math.cos(a) * 93;
+
+    const y =
+        128 +
+        Math.sin(a) * 93;
+
+    ctx.save();
+
+    ctx.translate(
+        x,
+        y
+    );
+
+    /* 葉尖朝向圓心 */
+
+    ctx.rotate(
+        a
+    );
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        0,
+        -6
+    );
+
+    ctx.quadraticCurveTo(
+        3,
+        0,
+        0,
+        6
+    );
+
+    ctx.quadraticCurveTo(
+       -3,
+        0,
+        0,
+       -6
+    );
+
+    ctx.closePath();
+
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.restore();
+}
 
 function drawSignumRune2(ctx, cx, cy, scale = 1, color = "#ffc24d", glow = "#fff7e0") {
   ctx.save();
@@ -5919,7 +6013,34 @@ function drawSignumRune2(ctx, cx, cy, scale = 1, color = "#ffc24d", glow = "#fff
 
   ctx.restore();
 }
-drawSignumRune2(ctx, 128, 128, 0.65, GOLD, HOT);
+drawSignumRune2(ctx, 128, 128, 0.82, GOLD, HOT);
+
+ctx.strokeStyle = GOLD;
+ctx.lineWidth = 3;
+
+for(const start of [
+
+    -Math.PI*0.15,
+
+     Math.PI*0.52,
+
+     Math.PI*1.19
+
+]){
+
+    ctx.beginPath();
+
+    ctx.arc(
+        128,
+        128,
+        80,
+        start,
+        start + Math.PI*0.42
+    );
+
+    ctx.stroke();
+
+}
 
 	const testRune =
     dr(
