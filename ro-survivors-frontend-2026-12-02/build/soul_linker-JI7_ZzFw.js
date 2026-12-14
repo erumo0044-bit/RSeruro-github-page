@@ -5799,6 +5799,8 @@ const ctx=cv.getContext("2d");
 ctx.clearRect(0,0,256,256);
 const GOLD = "#ffc24d";
 const HOT  = "#fff7e0";
+const MID    = "#ffd98a";
+const DARK   = "#d89c28";
 
 /* 發光 */
 ctx.shadowColor = HOT;
@@ -5834,11 +5836,15 @@ ctx.beginPath();
 ctx.arc(128,128,96,0,Math.PI*2);
 ctx.stroke();
 
+ctx.strokeStyle = MID;
+ctx.lineWidth = 2;
+
 ctx.beginPath();
 ctx.arc(128,128,90,0,Math.PI*2);
 ctx.stroke();
 
 /* 內圈 */
+ctx.strokeStyle = DARK;
 ctx.lineWidth = 1;
 
 ctx.beginPath();
@@ -5889,28 +5895,25 @@ for(let i=0;i<12;i++){
     /* 葉尖朝向圓心 */
 
     ctx.rotate(
-        a
+        a + Math.PI * 0.5
     );
 
     ctx.beginPath();
 
-    ctx.moveTo(
+    ctx.moveTo(0,-8);
+
+    ctx.quadraticCurveTo(
+        4,
         0,
-        -6
+        0,
+        8
     );
 
     ctx.quadraticCurveTo(
-        3,
+       -4,
         0,
         0,
-        6
-    );
-
-    ctx.quadraticCurveTo(
-       -3,
-        0,
-        0,
-       -6
+       -8
     );
 
     ctx.closePath();
@@ -5926,8 +5929,26 @@ function drawSignumRune2(ctx, cx, cy, scale = 1, color = "#ffc24d", glow = "#fff
   ctx.translate(cx, cy);
   ctx.scale(scale, scale);
 
-  ctx.fillStyle = color;
-  ctx.strokeStyle = color;
+    /* 神聖金屬漸層 */
+
+  const metal =
+      ctx.createLinearGradient(
+          0,
+          -120,
+          0,
+          120
+      );
+
+  metal.addColorStop(0.00,"#fffdf5");
+  metal.addColorStop(0.20,"#ffe7a3");
+  metal.addColorStop(0.38,"#fff8dc");
+  metal.addColorStop(0.45,"#ffe7a3");
+  metal.addColorStop(0.55,"#ffc24d");
+  metal.addColorStop(0.80,"#d89c28");
+  metal.addColorStop(1.00,"#fff4cb");
+
+  ctx.fillStyle = metal;
+  ctx.strokeStyle = metal;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   ctx.shadowColor = glow;
@@ -6005,6 +6026,47 @@ function drawSignumRune2(ctx, cx, cy, scale = 1, color = "#ffc24d", glow = "#fff
     ctx.closePath();
     ctx.fill();
 
+	/* 鑲空橄欖孔 */
+
+ctx.save();
+
+ctx.globalCompositeOperation = "destination-out";
+
+ctx.beginPath();
+
+ctx.ellipse(
+    42,     // 位於紡錘膨大中央
+    0,
+    3,      // 短軸 3px
+    6,      // 長軸 6px
+    Math.PI * 0.5,
+    0,
+    Math.PI * 2
+);
+
+ctx.fill();
+
+ctx.restore();
+
+/* 補描邊讓孔更清楚 */
+
+ctx.strokeStyle = HOT;
+ctx.lineWidth = 0.8;
+
+ctx.beginPath();
+
+ctx.ellipse(
+    42,
+    0,
+    3,
+    6,
+    Math.PI * 0.5,
+    0,
+    Math.PI * 2
+);
+
+ctx.stroke();
+
     ctx.restore();
   }
 
@@ -6064,16 +6126,17 @@ function drawSignumRune2(ctx, cx, cy, scale = 1, color = "#ffc24d", glow = "#fff
 }
 drawSignumRune2(ctx, 128, 128, 0.82, GOLD, HOT);
 
+/* 四段外環 */
+
 ctx.strokeStyle = GOLD;
 ctx.lineWidth = 3;
 
 for(const start of [
 
-    -Math.PI*0.15,
-
-     Math.PI*0.52,
-
-     Math.PI*1.19
+    Math.PI * 0.25,
+    Math.PI * 0.75,
+    Math.PI * 1.25,
+    Math.PI * 1.75
 
 ]){
 
@@ -6084,7 +6147,7 @@ for(const start of [
         128,
         80,
         start,
-        start + Math.PI*0.42
+        start + Math.PI * 0.30
     );
 
     ctx.stroke();
