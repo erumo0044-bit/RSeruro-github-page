@@ -171,14 +171,5 @@ async function prepareBattle(scene, loadTexture, assets) {
     if (target !== scene.fxTextures) texture.source.scaleMode = "nearest";
     target.set(id, texture);
   });
-  await forEachLimited(Object.entries(manifest.str ?? {}), 8, async ([id, file]) => {
-    const url = "assets/" + file;
-    const folder = url.slice(0, url.lastIndexOf("/") + 1);
-    const { fps, layers } = await catalog.json(url);
-    scene.strs.set(id, {
-      data: { fps, layers: layers.map(layer => ({ keys: layer.keys, frames: layer.tex.length, tex: [] })), ready: false },
-      urls: layers.map(layer => layer.tex.map(name => folder + name)),
-      loading: null,
-    });
-  });
+ 
 }
