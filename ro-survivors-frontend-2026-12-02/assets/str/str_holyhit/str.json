@@ -1,6 +1,6 @@
 {
   "fps":10,
-  "maxKey":29,
+  "maxKey":3,
   "layers":[
     {
       "tex":["t0.png"],
@@ -17,12 +17,7 @@
           "af":0,
           "d":0,
           "add":true
-        }
-      ]
-    },
-    {
-      "tex":["t1.png"],
-      "keys":[
+        },
         {
           "f":1,
           "t":0,
