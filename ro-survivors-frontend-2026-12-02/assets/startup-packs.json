@@ -1731,6 +1731,30 @@
         "sha256": "4cfbfdde8dd9cc5343eece0e9e3aca65699b9a628ae4aa36abf8844267be5414"
       }
     ]
+  },
+    "battle": {
+    "entries": 110,
+    "packs": [
+      {
+        "file": "packs/startup-45404611aa3fc9b1.bin",
+        "sha256": "45404611aa3fc9b1afe9ec72509e7c1122c3c2ea3e1e5bb7d1cc5876f5ae5284"
+      },
+      {
+        "file": "packs/startup-9a4ef594692c8b08.bin",
+        "sha256": "9a4ef594692c8b08cffb2b6de97a65a747a087c9c92fbdbfefce2f0944b3ba0e"
+      },
+      {
+        "file": "packs/startup-707215470aec0d2f.bin",
+        "sha256": "707215470aec0d2f3c7c62eed7ff97ce2e3f66548c0b396919c9ee9df516abe9"
+      },
+      {
+        "file": "packs/startup-d3e4d7b1741e19f5.bin",
+        "sha256": "d3e4d7b1741e19f5a7ef827345e03fa25b2b4c867ec48d6a249214fff679bbde"
+      },
+      {
+        "file": "packs/startup-86b1962750631b9d.bin",
+        "sha256": "86b1962750631b9dd5dc9ab8391518b12e73a0b7e2339633009b5b67de9e4983"
+      }
+    ]
   }
-  
 }
